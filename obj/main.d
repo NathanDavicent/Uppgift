@@ -5,4 +5,7 @@ obj/main.o: src/main.c C:/avr/avr/include/util/delay.h \
  C:/avr/avr/include/avr/sfr_defs.h C:/avr/avr/include/avr/iom328p.h \
  C:/avr/avr/include/avr/portpins.h C:/avr/avr/include/avr/common.h \
  C:/avr/avr/include/avr/version.h C:/avr/avr/include/avr/fuse.h \
- C:/avr/avr/include/avr/lock.h src/lcd.h src/servo.h
+ C:/avr/avr/include/avr/lock.h src/buttons.h src/millis.h src/servo.h \
+ src/uart.h C:/avr/avr/include/stdio.h \
+ C:/avr/lib/gcc/avr/15.2.0/include/stdarg.h \
+ C:/avr/lib/gcc/avr/15.2.0/include/stddef.h src/lcd.h

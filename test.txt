@@ -1,0 +1,49 @@
+int password = 15243;
+int entered_password = 0;
+DoorState current_state = STATE_IDLE;
+
+while (1) {
+    if (!(BTN_PIN & (1 << BTN1))) {
+            lcd_puts("1");
+        }
+        if (!(BTN_PIN & (1 << BTN2))) {
+            lcd_puts("2");
+        }
+        if (!(BTN_PIN & (1 << BTN3))) {
+            lcd_puts("3");
+        }
+        if (!(BTN_PIN & (1 << BTN4))) {
+            lcd_puts("4");
+        }
+        if (!(BTN_PIN & (1 << BTN5))) {
+            lcd_puts("5");
+        }
+        if (!(BTN_PIN & (1 << BTN6))) {
+            lcd_puts("6");
+    }
+
+    switch(current_state) {
+        case STATE_IDLE:
+            lcd_puts("Enter password to unlock door\n");
+            servo1_set_percentage(0);
+
+            if (entered_password == password) {
+                current_state = STATE_OPEN;
+            } else {
+                current_state = STATE_WRONG;
+            }
+            break;
+
+        case STATE_OPEN:
+            lcd_puts("Door opened\n");
+            current_state = STATE_IDLE;
+            servo1_set_percentage(100);
+            break;
+
+        case STATE_WRONG:
+            lcd_puts("Wrong password\n");
+            current_state = STATE_IDLE;
+            servo1_set_percentage(-100);
+            break;
+    }
+}

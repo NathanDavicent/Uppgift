@@ -58,5 +58,6 @@
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "C_Cpp.default.includePath": [
     "C:\\avr\\avr\\include"
-  ]
+  ],
+  "C_Cpp.errorSquiggles": "disabled"
 }
